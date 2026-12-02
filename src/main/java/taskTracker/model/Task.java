@@ -13,7 +13,7 @@ public class Task {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	long id;
+	long id ;
 	@Column(name = "name")
 	String name;
 	@Column(name = "task_status")

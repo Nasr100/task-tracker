@@ -12,7 +12,7 @@ public class TaskTracker {
 
     public static void main(String[] args) {
 
-		TaskRepo tr = new TaskRepo(DB.getConnection());
+		TaskRepo tr = new TaskRepo();
 
 		TaskService ts = new TaskService(tr);
 
@@ -35,7 +35,7 @@ public class TaskTracker {
 					 			{
 					 					case "list-all"	:	ts.listAllTasks();
 					 									break;
-										case "add" 		: tr.insertTask(addTask()); //add task
+										case "add" 		: tr.save(addTask()); //add task
 														System.out.println("Task added succefully!!");
 														break;
 					 					default		: 	System.out.println("instruction introuvable");
@@ -59,13 +59,9 @@ public class TaskTracker {
 			 											
 							 			case "list"		:switch(arguments[1]) 
 							 							{
-									 						case "done"			: 	ts.listTasksPerStatus(tr.selectAllTasks(), arguments[1]);
+									 						case "done", "in-progress", "todo": 	ts.listTasksPerStatus(tr.findAll(), arguments[1]);
 									 												break;
-							 								case "in-progress"	:	ts.listTasksPerStatus(tr.selectAllTasks(), arguments[1]);
-							 														break;
-							 								case "todo"			:	ts.listTasksPerStatus(tr.selectAllTasks(), arguments[1]);
-							 														break;
-							 								default				:	System.out.println("argument error");
+                                                            default				:	System.out.println("argument error");
 							 														System.out.println("tap help for instructions use");					
 							 							}
 							 							break;
@@ -87,8 +83,11 @@ public class TaskTracker {
 							 									break;
 									case "update" : try{ //update just the name and desc
 												int x = Integer.parseInt(arguments[1]);
+												Task oldTask = tr.findbyId(x);
 												Task newTask = addTask();
-												tr.updateTask(x,newTask);
+												oldTask.setDescription(newTask.getDescription());
+												oldTask.setName(newTask.getName());
+												tr.update(oldTask);
 									}catch (Exception e){
 										System.out.println("update {task_id}");
 										System.out.println("tap help for instructions use");

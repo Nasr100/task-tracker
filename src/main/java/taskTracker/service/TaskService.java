@@ -5,6 +5,7 @@ import main.java.taskTracker.model.Task;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 public class TaskService {
     private final TaskRepo taskRepo;
@@ -12,7 +13,7 @@ public class TaskService {
        this.taskRepo = taskrepo;
     }
 
-     public void listTasksPerStatus(ArrayList<Task> tasks, String status) {
+     public void listTasksPerStatus(List<Task> tasks, String status) {
         int taskCount = 0;
         for(Task T: tasks) {
             if(status.equals(T.getStatus())) {
@@ -34,15 +35,15 @@ public class TaskService {
     }
 
     public void markAsStatus(int id,String status) throws SQLException {
-        Task t = this.taskRepo.selectTaskById(id);
+        Task t = this.taskRepo.findbyId(id);
         if(t!=null){
             t.setStatus(status);
-            this.taskRepo.updateTask(id,t);
+            this.taskRepo.update(t);
         }
     }
 
     public void listAllTasks() {
-        ArrayList<Task> tasks = this.taskRepo.selectAllTasks();
+        List<Task> tasks = this.taskRepo.findAll();
 
        if(!tasks.isEmpty()){
            for(Task T: tasks) {
@@ -61,7 +62,7 @@ public class TaskService {
     }
 
     public int deleteTask(int id){
-        return taskRepo.removeTask(id);
+        return taskRepo.delete(id);
     }
 
 }

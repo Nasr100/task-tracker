@@ -1,0 +1,6 @@
+module-info.class
+main\java\taskTracker\model\Task.class
+main\java\taskTracker\Repository\TaskRepo.class
+main\java\taskTracker\HybernateUtil.class
+main\java\taskTracker\TaskTracker.class
+main\java\taskTracker\service\TaskService.class

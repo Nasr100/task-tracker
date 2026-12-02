@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<hibernate-configuration>
+    <session-factory>
+        <!-- database connection settings -->
+        <property name = "hibernate.connection.driver_class"> org.sqlite.JDBC</property>
+        <property name="hibernate.connection.url">jdbc:sqlite:taskDb.db</property>
+
+        <!-- SQLite don't need  username or password  -->
+        <property name="hibernate.connection.username"></property>
+        <property name="hibernate.connection.password"></property>
+
+
+        <!-- sql lite dialect  -->
+        <property name="hibernate.dialect">org.hibernate.community.dialect.SQLiteDialect</property>
+
+
+        <!-- show SQL (Great for debugging) -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- database Schema Generation -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- 5. Register Entity Classes (Mapping) -->
+        <mapping class="main.java.taskTracker.model.Task"/>
+    </session-factory>
+</hibernate-configuration>
