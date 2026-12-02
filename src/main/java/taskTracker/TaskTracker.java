@@ -1,19 +1,9 @@
-package taskTracker;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.lang.reflect.Type;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Collection;
+package main.java.taskTracker;
 import java.util.Scanner;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-import taskTracker.Repository.TaskRepo;
-import taskTracker.model.Task;
-import taskTracker.service.TaskService;
+
+import main.java.taskTracker.Repository.TaskRepo;
+import main.java.taskTracker.model.Task;
+import main.java.taskTracker.service.TaskService;
 
 
 public class TaskTracker {
@@ -23,6 +13,7 @@ public class TaskTracker {
     public static void main(String[] args) {
 
 		TaskRepo tr = new TaskRepo(DB.getConnection());
+
 		TaskService ts = new TaskService(tr);
 
 		//File tasksFile = createFile();

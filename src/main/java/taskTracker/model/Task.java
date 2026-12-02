@@ -1,30 +1,44 @@
-package taskTracker.model;
+package main.java.taskTracker.model;
+import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 
-
+@Entity
+@Table(name = "task")
 public class Task {
-	int id = 0;
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	long id;
+	@Column(name = "name")
 	String name;
+	@Column(name = "task_status")
 	String status;
-	String description ;
+	@Column(name = "description")
+	String description;
+	@CreationTimestamp
+	@Column(name = "created_at",updatable = false)
 	String createdAt;
-	String updatedAt = null;
-	
+	@UpdateTimestamp
+	@Column(name = "updated_at")
+	String updatedAt;
+	public Task(){}
 	public Task(String desc,String name){
-		id=id+1;
 		this.name=name;
 		this.description = desc;
 		this.status = "todo";
-		LocalDateTime dateTime = LocalDateTime.now(); //get the time now
-		DateTimeFormatter myFormatObj = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"); //format it
-		this.createdAt = dateTime.format(myFormatObj); //assign it to the attribute
-		this.updatedAt = "No updates";
+//		LocalDateTime dateTime = LocalDateTime.now(); //get the time now
+//		DateTimeFormatter myFormatObj = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"); //format it
+//		this.createdAt = dateTime.format(myFormatObj); //assign it to the attribute
+//		this.updatedAt = "No updates";
 	}
 
-	public Task(String desc,String name,int id,String status,String created_at,String updated_at){
-		id=id+1;
+	public Task(String desc,String name,long id,String status,String created_at,String updated_at){
+		this.id=id;
 		this.name=name;
 		this.description = desc;
 		this.status = status;
@@ -32,9 +46,7 @@ public class Task {
 		this.updatedAt = updated_at;
 	}
 
-
-
-	public void setId(int id) {
+	public void setId(long id) {
 		this.id=id;
 	}
 	public void setUpdateDate() {
@@ -59,7 +71,7 @@ public class Task {
 		this.name = name;
 	}
 
-	public int getId() {
+	public long getId() {
 		return this.id;
 	}
 

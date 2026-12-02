@@ -1,7 +1,7 @@
-package taskTracker.service;
+package main.java.taskTracker.service;
 
-import taskTracker.Repository.TaskRepo;
-import taskTracker.model.Task;
+import main.java.taskTracker.Repository.TaskRepo;
+import main.java.taskTracker.model.Task;
 
 import java.sql.SQLException;
 import java.util.ArrayList;

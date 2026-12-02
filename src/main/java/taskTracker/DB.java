@@ -1,4 +1,4 @@
-package taskTracker;
+package main.java.taskTracker;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

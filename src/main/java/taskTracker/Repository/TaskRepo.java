@@ -1,12 +1,9 @@
-package taskTracker.Repository;
+package main.java.taskTracker.Repository;
 
-import taskTracker.model.Task;
+import main.java.taskTracker.model.Task;
 
 import java.sql.*;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.List;
 
 public class TaskRepo {
     //add task
